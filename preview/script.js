@@ -49,10 +49,35 @@ document.querySelector('#header')?.classList.toggle('is-scrolled',window.scrollY
 
 const video=$('.hero-video');
 if(video){
+  video.defaultMuted=true;
+  video.muted=true;
   let videoInView=true;
+  let fallbackImage;
+
+  const showAnimatedFallback=()=>{
+    if(fallbackImage)return;
+    const image=new Image();
+    fallbackImage=image;
+    image.className=video.className;
+    image.alt='';
+    image.setAttribute('aria-hidden','true');
+    image.addEventListener('load',()=>{
+      if(video.paused){
+        video.replaceWith(image);
+      }else{
+        fallbackImage=undefined;
+      }
+    },{once:true});
+    image.src=video.dataset.animatedFallback;
+  };
+
   const startVideo=()=>{
-    if(!document.hidden&&videoInView&&video.paused){
-      video.play().catch(()=>{});
+    if(video.isConnected&&!document.hidden&&videoInView&&video.paused){
+      video.play().catch(error=>{
+        if(error.name==='NotAllowedError'||error.name==='NotSupportedError'){
+          showAnimatedFallback();
+        }
+      });
     }
   };
 
@@ -63,8 +88,7 @@ if(video){
     }).observe(video);
   }
 
-  // A click can start playback when the browser requires a user gesture.
-  document.addEventListener('click',startVideo,{capture:true});
+  video.addEventListener('error',showAnimatedFallback);
   video.addEventListener('canplay',startVideo);
   window.addEventListener('pageshow',startVideo);
   document.addEventListener('visibilitychange',()=>{
