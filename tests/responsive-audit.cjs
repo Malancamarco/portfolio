@@ -23,33 +23,48 @@ const widths = [
   for(const device of widths){
     const context=await browser.newContext({viewport:{width:device.width,height:device.height},deviceScaleFactor:1,isMobile:!!device.isMobile,hasTouch:!!device.hasTouch});
     const page=await context.newPage();
+    await page.route('https://static.cloudflareinsights.com/**',route=>route.fulfill({status:200,body:'',contentType:'application/javascript'}));
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:45000});
     await page.waitForTimeout(800);
     const state=await page.evaluate(()=>{
       const rect=(sel)=>{const node=document.querySelector(sel);if(!node)return null;const r=node.getBoundingClientRect();return {x:r.x,y:r.y,left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,visible:r.width>0&&r.height>0}};
-      const header=rect('.site-header'),content=rect('#expertise .container'),heroInner=rect('.hero-inner'),headerPadding=parseFloat(getComputedStyle(document.querySelector('.site-header')).paddingLeft),logo=rect('.logo-abstract'),links=rect('.desktop-nav'),linkedin=rect('.navbar-linkedin'),cta=rect('.header-cta'),menu=rect('.mobile-menu'),hero=rect('.hero-main'),title=rect('.hero h1');
-      const visibleHeader=[logo,links,linkedin,cta,menu].filter(r=>r&&r.visible);
+      const header=rect('header'), content=rect('#expertise .wrap'), heroInner=rect('.hero');
+      const logo=rect('.logo'), links=rect('#nav'), cta=rect('.outline'), menu=rect('#menu');
+      const hero=rect('.hero-copy'), title=rect('h1'), controls=rect('.controls');
+      const image=rect('.stage'), launcher=rect('.mm-chat-toggle'), pause=rect('#pause');
+      const art=rect('canvas')?.visible ? rect('canvas') : rect('#poster');
+      const visibleHeader=[logo,links,cta,menu].filter(r=>r&&r.visible);
       const overlap=visibleHeader.some((r,i)=>visibleHeader.slice(i+1).some(other=>r.right>other.left+2 && other.right>r.left+2 && r.bottom>other.top+2 && other.bottom>r.top+2));
-      return {heroSection:rect('#home'),innerWidth:window.innerWidth,scrollWidth:document.documentElement.scrollWidth,header,headerPadding,content,heroInner,logo,links,linkedin,cta,menu,hero,title,overlap,chat:!!document.querySelector('.mm-chat-toggle'),images:[...document.querySelectorAll('img')].filter(el=>!el.complete).length};
+      return {heroSection:rect('#home'),innerWidth:window.innerWidth,scrollWidth:document.documentElement.scrollWidth,header,content,heroInner,logo,links,controls,image,art,launcher,pause,cta,menu,hero,title,overlap,chat:!!document.querySelector('.mm-chat-toggle'),images:[...document.querySelectorAll('img')].filter(el=>!el.complete||!el.naturalWidth).length};
     });
     const failed=[];
     if(state.scrollWidth>state.innerWidth+2)failed.push('horizontal overflow '+(state.scrollWidth-state.innerWidth)+'px');
+    if(state.images)failed.push("sculpture poster missing");
     if(state.overlap)failed.push('header controls overlap');
-    if(device.width>=1600 && (Math.abs(state.headerPadding-state.content.left)>2 || Math.abs(state.heroInner.left-state.content.left)>2)) failed.push('header / hero not aligned to content container');
+    if(device.width>=1600 && (Math.abs(state.logo.left-state.content.left)>2 || Math.abs(state.heroInner.left-state.content.left)>2)) failed.push('header / hero not aligned to content container');
     if(state.title?.left < -1||state.title?.right > device.width+1)failed.push('hero title outside screen');
     if(device.width<=760 && state.title.top < state.header.bottom) failed.push('hero title overlaps mobile header');
-    if(device.width<=760 && state.heroSection.bottom-state.hero.bottom > 60) failed.push('excess space below mobile hero CTA');
+    if(!state.art?.visible || !state.controls?.visible) failed.push('missing sculpture or controls');
+    if(device.width<=740){
+      if(state.image.top<state.hero.bottom-1 || state.image.top-state.hero.bottom>30) failed.push('incorrect gap between actions and sculpture');
+      if(state.heroSection.bottom-state.controls.bottom > 60) failed.push('excess space below mobile gallery');
+    }
+    if(state.pause.visible && state.launcher && state.pause.right>state.launcher.left && state.pause.bottom>state.launcher.top) failed.push('chat covers animation control');
     if(!state.chat)failed.push('chat button missing');
     if(errors.length)failed.push('JS exceptions: '+errors.slice(0,2).join('; '));
     try {
-      const button=page.locator('#menuBtn');
-      if(device.width<=980){
+      await page.locator('#next').click({timeout:6000});
+      if(await page.locator('#current').textContent()!=='02') failed.push('gallery did not advance');
+      await page.locator('#prev').click({timeout:6000});
+      if(await page.locator('#current').textContent()!=='01') failed.push('gallery did not return');
+      const button=page.locator('#menu');
+      if(device.width<=920){
         await button.click({timeout:6000});
-        if(await page.locator('#mobileNav').getAttribute('class')!=='mobile-nav open') failed.push('menu did not open');
-        await page.locator('#mobileNav a[href="#expertise"]').click({timeout:6000});
-        if((await page.locator('#mobileNav').getAttribute('class')).includes('open')) failed.push('menu did not close');
+        if(await button.getAttribute('aria-expanded')!=='true' || !await page.locator('#nav').isVisible()) failed.push('menu did not open');
+        await page.locator('#nav a[href="#expertise"]').click({timeout:6000});
+        if(await button.getAttribute('aria-expanded')!=='false' || await page.locator('#nav').isVisible()) failed.push('menu did not close');
       }
       await page.locator('.mm-chat-toggle').click({timeout:6000});
       const chat=await page.locator('.mm-chat-panel').boundingBox();
@@ -68,3 +83,4 @@ const widths = [
   if(problems.length){console.error('RESPONSIVE ISSUES '+JSON.stringify(problems));process.exitCode=1}
   else console.log('PASS: all '+widths.length+' viewport tests');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
