@@ -47,19 +47,29 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 document.querySelector('#header')?.classList.toggle('is-scrolled',window.scrollY>20);
 
-// Reliable native autoplay for the single optimized cinematic background.
 const video=$('.hero-video');
 if(video){
-  video.muted=true;
-  video.defaultMuted=true;
-  video.autoplay=true;
-  video.loop=true;
-  video.playsInline=true;
-  const startVideo=()=>{if(!document.hidden)video.play().catch(()=>{});};
-  if(video.readyState===0)video.load();
-  startVideo();
-  video.addEventListener('loadeddata',startVideo,{once:true});
-  video.addEventListener('canplay',startVideo,{once:true});
+  let videoInView=true;
+  const startVideo=()=>{
+    if(!document.hidden&&videoInView&&video.paused){
+      video.play().catch(()=>{});
+    }
+  };
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      videoInView=entry.isIntersecting;
+      startVideo();
+    }).observe(video);
+  }
+
+  // A click can start playback when the browser requires a user gesture.
+  document.addEventListener('click',startVideo,{capture:true});
+  video.addEventListener('canplay',startVideo);
   window.addEventListener('pageshow',startVideo);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else startVideo()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)video.pause();
+    else startVideo();
+  });
+  startVideo();
 }
