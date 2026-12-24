@@ -12,14 +12,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://malancamarco.github.io/portfolio/">
   <meta property="og:image" content="https://malancamarco.github.io/portfolio/preview/studio/social.jpg">
-  <meta property="og:image:alt" content="Marco Malanca, IT Specialist. Scultura digitale in metallo liquido.">
+  <meta property="og:image:alt" content="Marco Malanca, IT Specialist.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="preload" href="preview/studio/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="preview/chatbot.css?v=responsive-audit-v1">
-  <link rel="stylesheet" href="preview/studio/site.css?v=violet-mint-v1">
-  <script defer src="preview/studio/sculpture.js"></script>
-  <script defer src="preview/studio/site.js"></script>
+  <link rel="stylesheet" href="preview/studio/site.css?v=full-bleed-hero-v1">
+  <script defer src="preview/studio/site.js?v=full-bleed-hero-v1"></script>
   <script defer src="preview/studio/assistant.js"></script>
   <!-- Cloudflare Web Analytics --><script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"34e860937efb48eba5e888dec982cb86"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -37,38 +36,23 @@
   </header>
   <main>
     <section id="home" aria-label="Presentazione">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="wrap hero">
         <div class="hero-copy">
           <div class="kicker"><b></b>IT Specialist <span>/</span> AI &amp; Digital</div>
-          <h1>Marco<br>Malanca<span>.</span></h1>
+          <h1>Marco Malanca<span>.</span></h1>
           <p>Unisco sviluppo web, intelligenza artificiale e marketing digitale per creare contenuti e automatizzare processi.</p>
           <div class="actions">
             <a class="pill solid" href="#expertise">Esplora il profilo <svg width="20" height="20" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             <a class="social" href="https://www.linkedin.com/in/marcomalanca" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.978 0 1.778-.773 1.778-1.729V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn <svg width="20" height="20" class="icon up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
-        <div class="art" role="group" aria-label="Galleria di sculture digitali">
-          <div class="stage">
-            <div class="orbit" aria-hidden="true"><i></i><i></i></div>
-            <img id="poster" fetchpriority="high" src="preview/studio/form-0.webp" width="960" height="960" alt="Nodo a tre lobi in metallo liquido dai riflessi azzurri">
-            <canvas width="800" height="800" hidden aria-label="Ruota la scultura trascinandola o usando i tasti freccia" role="group"></canvas><span class="hint" aria-hidden="true">Trascina per ruotare</span>
-          </div>
-          <div class="controls" hidden>
-            <button id="prev" aria-label="Scultura precedente"><svg width="20" height="20" class="icon left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-            <div class="counter" aria-live="polite" aria-atomic="true"><span id="current">01</span><i></i><span class="sr">di</span>03<span id="caption" class="sr"></span></div>
-            <button id="next" aria-label="Scultura successiva"><svg width="20" height="20" class="icon right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-            <button hidden id="pause" aria-label="Ferma animazione"><svg width="20" height="20" class="icon pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><svg width="20" height="20" class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7Z"/></svg></button>
-          </div>
-        </div>
-        <div class="location"><svg width="20" height="20" class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>Milano, IT <span></span><time></time></div>
       </div>
     </section>
     <section class="chapter" id="expertise">
       <div class="wrap split">
         <div class="heading">
-          <div class="label">01 / Competenze</div>
           <h2>Cosa faccio<span>.</span></h2>
-          <div class="wire" aria-hidden="true"></div>
         </div>
         <div class="skills">
           <article><svg width="20" height="20" class="icon skill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4M8 21h8"/></svg><div><h3>Supporto IT</h3><p>Configuro software su Windows e macOS, gestisco account e permessi e aiuto i colleghi a risolvere i problemi tecnici di ogni giorno.</p></div></article>
