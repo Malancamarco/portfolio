@@ -17,8 +17,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="preload" href="preview/studio/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="preview/chatbot.css?v=responsive-audit-v1">
-  <link rel="stylesheet" href="preview/studio/site.css?v=full-bleed-hero-v1">
-  <script defer src="preview/studio/site.js?v=full-bleed-hero-v1"></script>
+  <link rel="stylesheet" href="preview/studio/site.css?v=aurora-motion-v1">
+  <script defer src="preview/studio/site.js?v=aurora-motion-v1"></script>
   <script defer src="preview/studio/assistant.js"></script>
   <!-- Cloudflare Web Analytics --><script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"34e860937efb48eba5e888dec982cb86"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -36,7 +36,8 @@
   </header>
   <main>
     <section id="home" aria-label="Presentazione">
-      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-atmosphere" aria-hidden="true"><canvas></canvas></div>
+      <button id="motion" hidden aria-label="Pausa animazione" title="Pausa animazione"></button>
       <div class="wrap hero">
         <div class="hero-copy">
           <div class="kicker"><b></b>IT Specialist <span>/</span> AI &amp; Digital</div>

@@ -49,6 +49,14 @@ const widths = [
     if(!state.chat)failed.push('chat button missing');
     if(errors.length)failed.push('JS exceptions: '+errors.slice(0,2).join('; '));
     try {
+      const motion = page.locator('#motion');
+      await motion.click({timeout:4000});
+      if (await motion.getAttribute('aria-label') !== 'Riprendi animazione') failed.push('pause failed');
+      await motion.click({timeout:4000});
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await motion.waitFor({state:'hidden',timeout:3000});
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await motion.waitFor({state:'visible',timeout:3000});
       const button=page.locator('#menu');
       if(device.width<=920){
         await button.click({timeout:6000});
