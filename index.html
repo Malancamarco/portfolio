@@ -17,9 +17,9 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="preload" href="preview/studio/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="preview/chatbot.css?v=responsive-audit-v1">
-  <link rel="stylesheet" href="preview/studio/site.css?v=flow-v1">
-  <script defer src="preview/studio/site.js?v=flow-v1"></script>
-  <script defer src="preview/studio/assistant.js?v=flow-v1"></script>
+  <link rel="stylesheet" href="preview/studio/site.css?v=flow-v2">
+  <script defer src="preview/studio/site.js?v=flow-v2"></script>
+  <script defer src="preview/studio/assistant.js?v=flow-v2"></script>
   <!-- Cloudflare Web Analytics --><script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"34e860937efb48eba5e888dec982cb86"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -28,7 +28,7 @@
     <div class="wrap bar">
       <a class="logo" href="#home" aria-label="Marco Malanca, torna all’inizio"><svg class="abstract-symbol" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 133 100" aria-hidden="true" focusable="false"><path fill="#FFFFFF" d="M0 100V0l66 50L133 0v17L66 67 13 26v74Z"/><path fill="#FFFFFF" d="M27 54l39 29 67-50v67h-13V59l-54 41-39-30Z"/></svg></a>
       <nav aria-label="Menu principale" id="nav">
-        <a href="#home" aria-current="location">Home</a><a href="#expertise">Competenze</a><a href="#experience">Esperienze</a><a href="#tools">Strumenti</a><a href="#education">Formazione</a>
+        <a href="#project">Progetto</a><a href="#expertise">Competenze</a><a href="#experience">Esperienze</a><a href="#tools">Strumenti</a><a href="#education">Formazione</a>
       </nav>
       <a class="pill outline" href="#contact">Contattami <svg width="20" height="20" class="icon up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <button id="menu" aria-label="Apri menu" aria-controls="nav" aria-expanded="false" hidden><span></span><span></span></button>
@@ -42,9 +42,9 @@
           <div class="kicker">Pharma &amp; Healthcare</div>
           <h1>Marco<br>Malanca<span>.</span></h1>
           <div class="role">Digital Marketing Specialist</div>
-          <p>Creo campagne email, video e contenuti per l’e-commerce farmaceutico. Uso l’AI per automatizzare le fasi ripetitive del lavoro creativo.</p>
+          <p>Progetto campagne email e contenuti per il settore farmaceutico. Integro design e AI nella produzione di video e pagine prodotto.</p>
           <div class="actions">
-            <a class="pill solid" href="#expertise">Scopri il profilo <svg width="20" height="20" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="pill solid" href="#project">Esplora il progetto <svg width="20" height="20" class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             <a class="social" href="https://www.linkedin.com/in/marcomalanca" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.978 0 1.778-.773 1.778-1.729V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn <svg width="20" height="20" class="icon up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
@@ -52,9 +52,44 @@
           <canvas title="Trascina per ruotare" id="form" aria-hidden="true"></canvas>
           <div class="controls" role="group" aria-label="Scultura interattiva">
             <button id="prev" aria-label="Forma precedente">←</button>
-            <span id="counter" aria-live="polite">01 / 03</span>
+            <span class="drag">Trascina per ruotare</span><span id="counter" aria-live="polite">01 / 03</span>
             <button id="next" aria-label="Forma successiva">→</button>
             <button id="pause" aria-label="Pausa animazione">Ⅱ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="project" aria-labelledby="project-title">
+      <div class="wrap showcase">
+        <div class="intro">
+          <div class="kicker">Progetto dimostrativo</div>
+          <h2 id="project-title">Onda<span>.</span></h2>
+          <p>Un siero, tre formati. Come cambia il lancio di un prodotto dermocosmetico tra email, e-commerce e social?</p>
+          <div class="switches" role="group" aria-label="Cambia formato">
+            <button aria-pressed="true" data-view="0">Email</button>
+            <button aria-pressed="false" data-view="1">E-commerce</button>
+            <button aria-pressed="false" data-view="2">Social</button>
+          </div>
+          <div class="notes" aria-live="polite">
+            <p>Per l’email scelgo un solo messaggio. Il titolo presenta il prodotto e il pulsante porta alla scheda, anche da smartphone.</p>
+            <p hidden>Nella scheda prodotto metto in primo piano la confezione, il formato e il dosatore. I dettagli sono consultabili prima dell’acquisto.</p>
+            <p hidden>Nel formato verticale lascio spazio all’immagine. Il nome del prodotto rimane leggibile anche nei primi istanti della storia.</p>
+          </div>
+          <small>Marchio di fantasia · Immagine generata con AI</small>
+        </div>
+        <div class="stage">
+          <div class="mock letter">
+            <div class="brand">ONDA</div>
+            <div class="campaign"><div><small>NUOVO SIERO 01</small><strong>Un gesto<br>quotidiano.</strong><button id="product">Scopri il siero ↗</button></div><img src="preview/studio/onda.webp" alt="Siero Onda e confezione su uno specchio d’acqua"></div>
+          </div>
+          <div class="mock shop" hidden>
+            <img src="preview/studio/onda.webp" alt="Flacone Onda azzurro con dosatore">
+            <div><small>ONDA</small><strong>Siero 01</strong><span>Viso · 30 ml</span><button aria-pressed="false" id="zoom">Dettaglio +</button></div>
+          </div>
+          <div class="mock story" hidden>
+            <img src="preview/studio/onda.webp" alt="Storia verticale del lancio Onda">
+            <div>ONDA<small>SIERO 01</small></div>
+            <button id="storyLink">Scopri il siero ↗</button>
           </div>
         </div>
       </div>
