@@ -59,31 +59,6 @@ nav a:hover,nav a[aria-current],summary:hover{color:var(--accent)}
 .down{transform:rotate(90deg)}
 .up{transform:rotate(-90deg)}
 #home{position:relative;isolation:isolate;overflow:clip}
-.hero-atmosphere{
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:radial-gradient(ellipse at 50% 30%,white 14%,#f8faff 53%,#d1e4fa 100%);
-}
-.hero-atmosphere::before,.hero-atmosphere::after{
-  content:"";
-  position:absolute;
-  width:98%;
-  height:135%;
-  top:68%;
-  left:-55%;
-  border-radius:50%;
-  transform:rotate(30deg);
-  background:linear-gradient(155deg,#fff 22%,#c2d7f2 37%,#f9fcff 54%);
-  box-shadow:0 -1px 2px white,0 -17px 32px #bdd4ef70,0 -44px 0 #ffffff65,0 -45px 2px white,0 -70px 60px #bfd6ed66;
-}
-.hero-atmosphere::after{
-  left:auto;
-  right:-56%;
-  top:62%;
-  transform:rotate(-30deg);
-  background:linear-gradient(205deg,#fff 18%,#bccbee 35%,#f7faff 57%);
-}
 .hero{
   min-height:clamp(540px,72svh,770px);
   display:grid;
@@ -177,7 +152,6 @@ footer a{gap:6px}
   .hero-copy p{font-size:18px;max-width:32ch}
   .actions{gap:16px;margin-top:26px;font-size:14px}
   .solid{min-height:44px;padding:0 15px;gap:6px}
-  .hero-atmosphere::before,.hero-atmosphere::after{top:89%;width:106%;height:72%}
   .skills{grid-template-columns:1fr;gap:14px;margin-top:28px}
   .skills article{border-radius:22px}
   .jobs article,.study article,.languages{display:block;padding:24px 0}
@@ -198,4 +172,37 @@ footer a{gap:6px}
   @media(hover:hover){
     .skills article:hover{transform:translateY(-4px);box-shadow:0 12px 32px #182f5110}
   }
+}
+
+:root{--accent:#006675;--bar:76px;--paper:#f4f7f8}
+body{font-family:"DM Sans",sans-serif;color:#092443}
+header{background:#ffffffed}
+.logo path{fill:#092443}
+.pill{background:#082646}
+.pill:hover{background:#006675}
+#home{background:#fcf5ed;color:#092443}
+.hero-atmosphere{position:absolute;inset:var(--bar) 0 0;z-index:-1;background:linear-gradient(90deg,#faf9f7 1%,#faf9f7f5 34%,#faf9f700 59%),url(pharma.webp) 47% center/cover no-repeat}
+.hero{text-align:left;min-height:clamp(670px,87svh,835px);padding:calc(var(--bar) + 60px) 0 68px}
+.kicker{display:flex;align-items:center;gap:12px;color:#006475;text-transform:uppercase;font-size:12px;letter-spacing:.16em;font-weight:700}
+.kicker:before{content:'';width:30px;height:2px;background:#158597}
+h1{font-size:clamp(80px,8.35vw,126px);color:inherit;line-height:.91;margin:25px 0 24px;font-weight:600}
+h1 span{color:#188499}
+.role{font-size:clamp(23px,2vw,31px);font-weight:550;letter-spacing:-.04em}
+.hero-copy p{margin:12px 0 0;max-width:min(40vw,455px);font-size:18px;line-height:1.55;color:#30465a;text-wrap:pretty;letter-spacing:-.012em}
+.actions{justify-content:flex-start}
+.actions .social{color:#092443}
+@media(min-width:741px) and (max-width:1150px){
+.hero-atmosphere{background-position:45% center;background-image:linear-gradient(90deg,#faf9f7 4%,#faf9f7f2 42%,#faf9f700 70%),url(pharma.webp)}
+.hero-copy p{max-width:42vw}
+}
+@media(max-width:740px){
+:root{--bar:60px}
+#home{background:#faf9f7}
+.hero{min-height:0;padding:calc(var(--bar) + 42px) 0 clamp(235px,64vw,335px)}
+.hero-atmosphere{inset:auto 0 0;height:clamp(230px,64vw,340px);background:linear-gradient(#faf9f7,transparent 30%),url(pharma.webp) 77% center/cover no-repeat}
+h1{font-size:clamp(63px,17vw,85px);margin:18px 0}
+.hero-copy p{max-width:440px;font-size:16px}
+.role{font-size:22px}
+.kicker{font-size:11px}
+.actions{margin-top:20px}
 }

@@ -39,12 +39,12 @@
     {
       label:'Esperienze',
       keys:['esperienz','lavor','azienda','day1','sevenia','wdigital','w r digital','carriera','occupaz'],
-      answer:'Dal 2024 a oggi lavoro presso DAY1 Business Development come IT Specialist: mi occupo di supporto IT, campagne email, contenuti digitali per il settore farmaceutico e automazioni AI. Ho lavorato in W[r]Digital (2024) su siti web, SEO, newsletter e materiali grafici, e in Sevenia Tech (2023–2024) nello sviluppo e nella manutenzione di siti e applicazioni web.'
+      answer:'Dal 2024 a oggi lavoro presso DAY1 Business Development nel marketing digitale. Mi occupo di campagne email, contenuti digitali per il settore farmaceutico e automazioni AI. Ho lavorato in W[r]Digital (2024) su siti web, SEO, newsletter e materiali grafici, e in Sevenia Tech (2023) nello sviluppo e nella manutenzione di siti e applicazioni web.'
     },
     {
-      label:'Competenze IT',
-      keys:['supporto','informat','sistem','hardware','windows','software','help desk','account','rete','linux','vpn','it specialist'],
-      answer:'Mi occupo di assistenza agli utenti, configurazione di software Windows e macOS, gestione di account e permessi e risoluzione dei problemi operativi. Tra gli strumenti indicati nel portfolio ci sono Windows 10/11, Linux, VPN e AnyDesk.'
+      label:'Pharma e healthcare',
+      keys:['pharma','farmac','salute','healthcare','integratori'],
+      answer:'In DAY1 realizzo campagne email, video e materiali promozionali per farmaci, integratori e servizi. Per l’e-commerce preparo anche contenuti Amazon A+.'
     },
     {
       label:'AI e strumenti',
@@ -54,7 +54,7 @@
     {
       label:'Sviluppo web',
       keys:['svilupp','programmaz','javascript','node','php','html','css','wordpress','frontend','front end','github','bootstrap','tailwind','sito web','codice'],
-      answer:'Mi occupo di sviluppo e manutenzione di siti e applicazioni web, con attenzione a funzionalità, esperienza utente e compatibilità tra dispositivi. Tra le tecnologie del portfolio: HTML, CSS, JavaScript, PHP, Node.js, WordPress, GitHub, Visual Studio Code, Bootstrap e Tailwind CSS. Ho svolto attività di sviluppo web presso Sevenia Tech (2023–2024).'
+      answer:'Mi occupo di sviluppo e manutenzione di siti e applicazioni web, con attenzione a funzionalità, esperienza utente e compatibilità tra dispositivi. Tra le tecnologie del portfolio: HTML, CSS, JavaScript, PHP, Node.js, WordPress, GitHub, Visual Studio Code, Bootstrap e Tailwind CSS. Ho svolto attività di sviluppo web presso Sevenia Tech (2023).'
     },
     {
       label:'Marketing e design',
@@ -180,4 +180,3 @@
     input.focus({preventScroll:true});
   });
 })();
-
