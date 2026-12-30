@@ -39,7 +39,7 @@
     {
       label:'Esperienze',
       keys:['esperienz','lavor','azienda','day1','sevenia','wdigital','w r digital','carriera','occupaz'],
-      answer:'Dal 2024 a oggi lavoro presso DAY1 Business Development nel marketing digitale. Mi occupo di campagne email, contenuti digitali per il settore farmaceutico e automazioni AI. Ho lavorato in W[r]Digital (2024) su siti web, SEO, newsletter e materiali grafici, e in Sevenia Tech (2023) nello sviluppo e nella manutenzione di siti e applicazioni web.'
+      answer:'Dal 2024 a oggi lavoro presso DAY1 Business Development nel marketing digitale. Mi occupo di campagne email, contenuti digitali per il settore farmaceutico e automazioni AI. Ho lavorato in W[r]Digital (2024) su siti web, SEO e materiali grafici, e in Sevenia Tech (2023) nello sviluppo e nella manutenzione di siti e applicazioni web.'
     },
     {
       label:'Pharma e healthcare',
@@ -69,11 +69,11 @@
     {
       label:'Contatti',
       keys:['contatt','email','mail','linkedin','scriv','raggiung','colloquio','candid','assum','opportunit','recapito'],
-      answer:'Valuto opportunità professionali in ambito IT, intelligenza artificiale e digital. Puoi contattarmi tramite email o LinkedIn.',
+      answer:'Mi interessa il marketing digitale nel settore farmaceutico. Puoi contattarmi tramite email o LinkedIn.',
       links:[['Scrivimi una email','mailto:malancamarco3@gmail.com'],['Il mio LinkedIn','https://www.linkedin.com/in/marcomalanca']]
     }
   ];
-  const suggestions = ['Esperienze','Competenze IT','AI e strumenti','Sviluppo web','Formazione','Contatti'];
+  const suggestions = ['Esperienze','Pharma e healthcare','AI e strumenti','Sviluppo web','Formazione','Contatti'];
   function appendMessage(text, who, links=[]) {
     const bubble=document.createElement('div');
     bubble.className='mm-chat-bubble mm-chat-bubble--'+who;
@@ -97,7 +97,7 @@
     const scores=topics.map(topic=>topic.keys.reduce((n,key)=>n+(t.includes(key)?key.length:0),0));
     const index=scores.indexOf(Math.max(...scores));
     if(scores[index]>0)return topics[index];
-    return {answer:'Posso raccontarti le mie esperienze professionali, le competenze IT, il mio lavoro con l’intelligenza artificiale, lo sviluppo web e la formazione. Se hai altre domande, puoi contattarmi direttamente via email.',links:[['Scrivimi','mailto:malancamarco3@gmail.com']]};
+    return {answer:'Posso raccontarti le mie esperienze professionali, le campagne per il settore farmaceutico, il mio lavoro con l’intelligenza artificiale, lo sviluppo web e la formazione. Se hai altre domande, puoi contattarmi direttamente via email.',links:[['Scrivimi','mailto:malancamarco3@gmail.com']]};
   }
   function handleQuestion(question) {
     const q=question.trim().slice(0,250);
