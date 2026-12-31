@@ -17,9 +17,9 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <link rel="preload" href="preview/studio/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="preview/chatbot.css?v=responsive-audit-v1">
-  <link rel="stylesheet" href="preview/studio/site.css?v=calm-1">
-  <script defer src="preview/studio/site.js?v=calm-1"></script>
-  <script defer src="preview/studio/assistant.js?v=calm-1"></script>
+  <link rel="stylesheet" href="preview/studio/site.css?v=puzzle-1">
+  <script defer src="preview/studio/site.js?v=puzzle-1"></script>
+  <script defer src="preview/studio/assistant.js?v=puzzle-1"></script>
   <!-- Cloudflare Web Analytics --><script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"34e860937efb48eba5e888dec982cb86"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -34,14 +34,16 @@
       <button id="menu" aria-label="Apri menu" aria-controls="nav" aria-expanded="false" hidden><span></span><span></span></button>
     </div>
   </header>
-  <main>
+  <div class="scene" aria-hidden="true">
+      <div class="frame"><div class="board"></div></div>
+      <div class="indicator"><span>01</span><div class="marks"></div><span>09</span></div>
+    </div>
+    <main>
     <div id="start" aria-hidden="true"></div><section id="home" aria-label="Presentazione">
-      <div class="glass" aria-hidden="true"></div>
-      <div id="tide" aria-hidden="true"><div class="haze"></div><canvas></canvas><canvas></canvas><canvas></canvas></div>
-      <button id="motion" hidden aria-label="Pausa animazione"><i></i></button>
+      
       <div class="hero-copy">
         <div class="sector">Pharma &amp; Healthcare</div>
-        <h1 aria-label="Marco Malanca"><b aria-hidden="true"><i style="--n:0">M</i><i style="--n:1">a</i><i style="--n:2">r</i><i style="--n:3">c</i><i style="--n:4">o</i></b> <b aria-hidden="true"><i style="--n:5">M</i><i style="--n:6">a</i><i style="--n:7">l</i><i style="--n:8">a</i><i style="--n:9">n</i><i style="--n:10">c</i><i style="--n:11">a</i></b></h1>
+        <h1>Marco <span>Malanca</span></h1>
         <p>Digital Marketing Specialist</p>
         <div class="actions">
           <a class="pill solid" href="#expertise">Scopri il profilo <span aria-hidden="true">↓</span></a>
@@ -53,7 +55,7 @@
       <div class="wrap duo">
         <h2>Profilo</h2>
         <div class="profile">
-          <p class="lead">Dal codice alla comunicazione. Oggi lavoro nel <em>marketing farmaceutico.</em></p>
+          <p class="lead">Dallo sviluppo web al <em>marketing farmaceutico.</em></p>
           <p>Ho iniziato sviluppando siti web. Oggi in DAY1 curo campagne email, video e contenuti per l’e-commerce. Unisco grafica e programmazione e uso l’AI per automatizzare le attività ripetitive.</p>
           <div class="areas">
 <details name="area"><summary>Email marketing<i aria-hidden="true"></i></summary><div class="detail"><p>Scrivo il codice HTML e CSS delle email e verifico che testi e immagini si adattino ai diversi schermi.</p><ul class="tool-tags"><li>Mailchimp</li><li>Brevo</li><li>HTML</li><li>CSS</li></ul></div></details>
@@ -90,6 +92,7 @@
     <section class="chapter" id="contact">
       <div class="wrap">
         <h2>Parliamone.</h2>
+        <p>Per conoscermi meglio, scrivimi qui o su LinkedIn.</p>
         <div class="email">
           <a href="mailto:malancamarco3@gmail.com">malancamarco3@gmail.com <svg width="20" height="20" class="icon up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           <button hidden id="copy" aria-label="Copia indirizzo email"><svg width="20" height="20" class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13v13H8zM15 5V3H3v12h2"/></svg></button>
